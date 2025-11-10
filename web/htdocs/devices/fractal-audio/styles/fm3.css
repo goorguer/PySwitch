@@ -1,0 +1,33 @@
+/* CSS for Fractal Audio FM3 */
+.fractal-audio.fm3 {
+    width: 600px;
+    height: 400px;
+    background-color: #333;
+    border: 2px solid #555;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.fractal-audio.fm3 .pyswitch-section-inputs {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+}
+
+.fractal-audio.fm3 .pyswitch-input {
+    width: 80px;
+    height: 80px;
+    background-color: #555;
+    border: 2px solid #777;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+}

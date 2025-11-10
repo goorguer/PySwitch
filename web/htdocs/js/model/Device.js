@@ -18,6 +18,9 @@ class Device {
         if (data.inputs_py.includes("pyswitch.hardware.devices.pa_midicaptain_10")) {
             return new PaintAudioDevice('pa_midicaptain_10')
         }
+        if (data.inputs_py.includes("pyswitch.hardware.devices.fa_fm3")) {
+            return new FractalAudioFM3Device('fa_fm3')
+        }
         
         // Default device type: MidiCaptain 10
         return new PaintAudioDevice('pa_midicaptain_10');  //throw new Error("Unknown device type");
