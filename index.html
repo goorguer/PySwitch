@@ -2329,7 +2329,7 @@
                 event.target.value = '';
             };
             const handleCloudLoad = async (backup) => { if(!permissions?.canImport) { alert('No tienes permisos para cargar datos manualmete.'); return; } onReloadFromCloud(backup); };
-            if (!isFirebaseInitialized) return (<div className="p-10 text-center max-w-2xl mx-auto"><AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" /><h3 className="text-xl font-bold text-slate-700 mb-2">Firebase No Configurado</h3><p className="text-slate-500">Por favor, edita el archivo HTML y añade tu configuración de Firebase para usar las funciones en la nube.</p></div>);
+            // if (!isFirebaseInitialized) return (<div className="p-10 text-center max-w-2xl mx-auto"><AlertCircle className="w-16 h-16 text-red-400 mx-auto mb-4" /><h3 className="text-xl font-bold text-slate-700 mb-2">Firebase No Configurado</h3><p className="text-slate-500">Por favor, edita el archivo HTML y añade tu configuración de Firebase para usar las funciones en la nube.</p></div>);
             return (
                 <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
                     <div className="flex justify-between items-center mb-6"><h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2"><Database className="w-8 h-8 text-primary-600"/> Gestión de Base de Datos</h2></div>
