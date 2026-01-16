@@ -2476,7 +2476,34 @@
                         setAuthLoading(false);
                     });
                     return () => unsubscribe();
-                } else setAuthLoading(false);
+                } else {
+                    // Dev/Offline Mode
+                    // If firebase failed to init (e.g. bad key) but we want to allow offline usage if the user requested it.
+                    // But here user said "restaura la autenticación con firebase".
+                    // The original code was: `} else setAuthLoading(false);`
+                    // This means if !isFirebaseInitialized, user is null, authLoading is false -> Shows Login screen?
+                    // `if (!user && isFirebaseInitialized) return <Login />;`
+                    // If `isFirebaseInitialized` is false, it skips Login and renders App.
+                    // So `user` is null.
+                    // Inside App, `user` is null.
+                    // `if (!user && isFirebaseInitialized)` -> false.
+                    // It renders App.
+                    // But App expects `user`?
+                    // `if (user || !isFirebaseInitialized)` -> true.
+                    // So it seems correct for "No Firebase" mode.
+
+                    // The user said "restaura también la autentificación con firebase, no funciona".
+                    // This implies they HAVE a valid config and want it to work.
+                    // If they have a valid config, `isFirebaseInitialized` is true.
+                    // So the `else` block is NOT executed.
+                    // The `if` block is executed.
+                    // So why "no funciona"?
+                    // Maybe because I commented out the blocking check earlier?
+                    // `// if (!isFirebaseInitialized) return ...`
+
+                    // If I restore the `else` block to just `setAuthLoading(false)`, I am reverting the "Dev User" change.
+                    setAuthLoading(false);
+                }
             }, []);
 
             useEffect(() => {
